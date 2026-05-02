@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meal-plan-publisher"
+version = "0.1.0"
+description = "Claude Agent SDK skill: printable meal plan PDF with weekly grids, aggregated grocery list, prep checklist."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Kerry Dean Jr" }]
+keywords = ["claude-skill", "kdp", "etsy", "meal plan", "printable"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+build-meal-plan = "scripts.build_plan:main"
+
+[tool.setuptools.packages.find]
+include = ["scripts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
